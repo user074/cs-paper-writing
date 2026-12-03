@@ -1,0 +1,52 @@
+% Publication-grade results table template (booktabs, no vertical rules).
+% Requires in the preamble:
+%   \usepackage{booktabs}     % \toprule, \midrule, \bottomrule, \cmidrule
+%   \usepackage{multirow}     % optional, for \multirow
+%   \usepackage[table]{xcolor} % optional, for restrained shading of "Ours"
+%
+% Conventions: caption ABOVE the table, \caption before \label, metric direction
+% arrows in headers, identical decimals per column, best = bold, second = underline.
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{Main results.} Accuracy (\%) on three benchmarks and inference
+    latency on one A100 GPU (batch size 1). Mean over 3 seeds; std $\leq 0.3$ for all
+    entries. \textbf{Bold}: best; \underline{underline}: second best.
+    \emph{Takeaway:} Ours is the most accurate method on every benchmark while being
+    the fastest.}\label{tab:main}
+  \small
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular}{@{}l l ccc c@{}}
+    \toprule
+                 &                 & \multicolumn{3}{c}{Accuracy (\%) $\uparrow$} & \\
+    \cmidrule(lr){3-5}
+    Method       & Params          & Bench-A          & Bench-B          & Bench-C          & Latency (ms) $\downarrow$ \\
+    \midrule
+    Baseline-1   & 7B              & 61.2             & 54.8             & 70.1             & 42.0 \\
+    Baseline-2   & 7B              & \underline{64.5} & \underline{57.3} & \underline{72.4} & 55.3 \\
+    Baseline-3   & 13B             & 63.9             & 56.0             & 71.8             & \underline{38.5} \\
+    \midrule
+    \rowcolor{gray!10}
+    Ours         & 7B              & \textbf{68.1}    & \textbf{60.2}    & \textbf{75.0}    & \textbf{31.7} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% Ablation table pattern: report deltas relative to the full model.
+\begin{table}[t]
+  \centering
+  \caption{\textbf{Ablations.} Each row removes or replaces one component of the full
+    model; $\Delta$ is relative to the full model on Bench-A.
+    \emph{Takeaway:} Both modules contribute, and the router matters most.}\label{tab:ablation}
+  \small
+  \begin{tabular}{@{}l c c@{}}
+    \toprule
+    Variant                       & Bench-A (\%) $\uparrow$ & $\Delta$ \\
+    \midrule
+    Full model                    & \textbf{68.1}           & --- \\
+    \quad w/o router              & 63.0                    & $-5.1$ \\
+    \quad w/o cache compression   & 66.4                    & $-1.7$ \\
+    \quad router $\to$ random     & 62.2                    & $-5.9$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}

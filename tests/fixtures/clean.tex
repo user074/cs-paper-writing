@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{booktabs}
+\begin{document}
+\section{Introduction}
+Long-context inference is bottlenecked by the key-value (KV) cache. The KV cache grows
+linearly with sequence length, so memory, not compute, limits batch size.
+We propose RouteKV, which routes each token to a compressed or full cache.
+RouteKV reduces cache memory by 3.1$\times$ at equal accuracy (Table~\ref{tab:main}).
+
+\begin{table}[t]
+\centering
+\caption{Main results.}
+\label{tab:main}
+\begin{tabular}{lc}
+\toprule
+Method & Accuracy \\
+\midrule
+RouteKV & 68.1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\end{document}
